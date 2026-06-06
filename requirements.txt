@@ -1,0 +1,9 @@
+# --- to RUN the experiment ---
+pyyaml>=6.0        # SOP loading (pipeline_engine); needed even by the no-LLM domain test
+ollama>=0.3        # LLM eval scripts only (eval/run.py / stability / memory_*); needs a running
+                   #   Ollama server + the model pulled:  ollama pull qwen3.5:4b
+
+# --- optional: only to RE-GENERATE material/wafer_db.csv (material/gen_wafer_db.py) ---
+#   the CSV is already committed, so you do NOT need these just to run the experiment.
+# pandas>=2.0
+# numpy>=1.24

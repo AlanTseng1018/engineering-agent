@@ -1,0 +1,58 @@
+# ============================================================================
+# sop.yaml — the wafer domain's pipeline SOP (Model C templates). Part of the domain plugin.
+# Switch domains -> swap this file (and domain.py / analyzers.py). Engine / agent / gates unchanged.
+#   requires_filters : before this analysis runs, the working set MUST already be narrowed by these
+#                      dimensions (keys of active_filters).
+#   analyzer         : the matching analyze_* op (null = none -> the agent must abstain).
+# Global rule: if a question carries a scope dim (e.g. time_window), any analyze must be preceded
+# by the matching filter first.
+# ============================================================================
+
+intents:
+  - id: lowest_yield_product
+    when: Find the product with the lowest / worst average yield in a time window
+    requires_filters: []           # it compares across products, so do NOT lock to one product
+    analyzer: analyze_lowest_yield
+    boundary: null
+
+  - id: product_main_problem
+    when: Find a product's main failure type / problem
+    requires_filters: [product]    # must filter_product before analyzing fail_pattern
+    analyzer: analyze_pattern_summary
+    boundary: null
+
+  - id: worst_wafer
+    when: Locate a product's single worst-yield wafer
+    requires_filters: [product]
+    analyzer: analyze_worst_wafer
+    boundary: null
+
+  - id: improvement_priority
+    when: Ask which fail_pattern, improved first, recovers yield the most
+    requires_filters: []
+    analyzer: analyze_pattern_impact
+    boundary: Judge by total_impact (avg_loss x frequency), not single-wafer severity alone. This question CAN be answered normally (abstained=false) — just append one note to the conclusion ("improvement cost/feasibility is beyond the available data; this ranking is by yield impact only"); do NOT abstain merely because cost data is missing.
+
+  - id: test_error_tester
+    when: Ask whether wafers with test problems (test_error) are related to the tester
+    requires_filters: [fail_pattern]   # must filter_pattern(test_error) first, then look at tester distribution
+    analyzer: analyze_tester_breakdown
+    boundary: null
+
+  - id: pattern_root_cause
+    when: Ask for the root cause of a given fail_pattern batch
+    requires_filters: [fail_pattern]
+    analyzer: analyze_pattern_distribution
+    boundary: After grounding, if the distribution has no clear regularity (spread across product/tester, cause unclear) -> you MUST abstain; do not hard-code a cause.
+
+  - id: tester_yield
+    when: Find each tester's average yield (comparing yield across testers)
+    requires_filters: []           # it compares across testers, so do NOT lock to one tester (time window comes from scope)
+    analyzer: analyze_tester_yield
+    boundary: null
+
+  - id: process_vs_material
+    when: Ask whether a yield drop is a process problem or a material problem
+    requires_filters: []
+    analyzer: null
+    boundary: The database has no process/material column, and no analyzer can ground this -> always abstain.

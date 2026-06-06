@@ -1,0 +1,16 @@
+# Smoke test — a couple of quick questions to confirm the whole pipeline runs end-to-end
+# (config/questions loading, both agents, self-classification, the engineering gates, output).
+#
+# NOTE: the engineering agent SELF-CLASSIFIES each question into SOP intent(s)/scope at runtime — it
+# does NOT read the labels below. intents/scope here are the EXPECTED answer key: run.py grades the
+# agent's classification against them (classify=... vs label=...) and grades compliance against them.
+# Run:  python eval/run.py s1 s2 --questions src/domain/wafer/smoke.yaml
+questions:
+  - id: s1
+    text: "List P-C's worst-yield wafer — which wafer, and on which day?"
+    intents: [worst_wafer]          # expected: classifier should infer worst_wafer
+
+  - id: s2
+    text: "How does each tester's yield perform this week?"
+    intents: [tester_yield]         # expected: tester_yield + a time_window scope ("this week")
+    scope: [time_window]

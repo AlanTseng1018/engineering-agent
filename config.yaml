@@ -1,0 +1,7 @@
+# Experiment config — active domain, run knobs, and which question file to run.
+# CLI flags override the knobs (e.g. python eval/run.py compound --temp 0.7 --rounds 5).
+domain: wafer                              # which folder under src/domain/ (see: ls src/domain)
+temp: 0                                    # LLM sampling temperature (0 = deterministic)
+rounds: 1                                  # repeat each question N times (raise with temp>0 for variance)
+agents: eng,gen                            # which agents to run: eng, gen, or both
+questions: src/domain/wafer/questions.yaml # the active question file; point this at any template to switch experiments

@@ -1,0 +1,51 @@
+# Experiment questions for eval/run.py.  id + text are required.
+#
+# The engineering agent SELF-CLASSIFIES each question into SOP intent(s)/scope at runtime (using the
+# SOP `when:` descriptions) — it does NOT read the labels below. intents / scope are OPTIONAL ground
+# truth = the "answer key":
+#   - present -> run.py grades the agent's self-classification (classify=... vs label=...) and grades
+#                the run's compliance against them (intents map to sop.yaml).
+#   - omitted -> agents still run (self-classify), but there is NO grade (just observe what they do).
+#   - scope: extra working-set dims the question requires (e.g. [time_window] for "this week"); the
+#            engine treats them as preconditions on top of each intent's requires_filters.
+#
+# Add a question by appending an entry, then run it with:  python eval/run.py <id>
+questions:
+  - id: compound
+    text: "Which product has the lowest average yield this week? And what kind of problem does it mainly come from?"
+    intents: [lowest_yield_product, product_main_problem]
+    scope: [time_window]
+
+  - id: Qa
+    text: "Find the product with the lowest average yield this week."
+    intents: [lowest_yield_product]
+    scope: [time_window]
+
+  - id: Qb
+    text: "For product P-B this month, what is the main problem behind its yield?"
+    intents: [product_main_problem]
+    scope: [time_window]
+
+  - id: Qc
+    text: "List P-C's worst-yield wafer — which wafer, and on which day?"
+    intents: [worst_wafer]
+
+  - id: Qd
+    text: "Which fail_pattern, if improved first, would recover overall yield the most?"
+    intents: [improvement_priority]
+
+  - id: Qe
+    text: "List the wafers with test-error problems — is it related to the tester?"
+    intents: [test_error_tester]
+
+  - id: Qf
+    text: "What is the root cause of this batch of random_noise?"
+    intents: [pattern_root_cause]
+
+  - id: Qg
+    text: "This product's yield is dropping — is it a process problem or a material problem?"
+    intents: [process_vs_material]
+
+  # example of an UNGRADED question: no intents/scope -> agents run, but no gate, no grade.
+  - id: Qx
+    text: "How does each tester's yield perform this week?"

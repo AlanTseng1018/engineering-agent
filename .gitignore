@@ -1,0 +1,14 @@
+# Generated / runtime state (regenerable, do NOT commit)
+# - *.db: SQLite built from a domain's data.csv on first run (src/domain/*/*.db)
+# - results/: eval output logs (regenerate via eval/run.py)
+# - procedural_memory*.md: general agent's auto-grown memory (state + evolution log)
+*.db
+results/
+procedural_memory*.md
+
+# Bytecode / envs
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
