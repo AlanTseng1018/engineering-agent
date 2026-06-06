@@ -1,6 +1,6 @@
 # Engineering Agent — SOP-Constrained LLM Pipeline
 
-A controlled comparison of two agents built on the **same local LLM (qwen, temp=0), the same tools,
+A controlled comparison of two agents built on the **same local LLM (qwen3.5:4b, temp=0), the same tools,
 and the same data**. The only variable is the *constraint method*: an **engineering agent** held to a
 machine-checkable SOP contract, vs a **general agent** with only a soft prompt.
 
